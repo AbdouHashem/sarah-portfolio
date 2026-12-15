@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HeroCanvas from "./hero-canvas";
 import { projects } from "@/data/projects";
 import { about } from "@/data/content";
 import {
@@ -29,7 +28,6 @@ export default function Home() {
         <div className="portrait">
           <AssetFrame id="sarah/portrait" />
         </div>
-        <HeroCanvas />
       </section>
       <div className="wrap">
         <MetricStrip />

@@ -17,12 +17,8 @@ page.on("response", (r) => {
 fs.mkdirSync("test-results", { recursive: true });
 try {
   await page.goto(base);
-  await page.waitForSelector(".canvas-frame[data-size]");
-  await page.mouse.move(400, 300);
-  assert.equal(await page.locator(".visitor").isVisible(), false);
+  assert.equal(await page.locator(".canvas-frame, .hero .visitor, .hero .designer").count(), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.mouse.move(500, 350);
-  await page.locator(".visitor").waitFor({state:"visible"});
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".hero h1 em")).animationName === "word-rise");
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(await page.locator(".hero h1 em").evaluate(el => getComputedStyle(el).animationName), "none");
