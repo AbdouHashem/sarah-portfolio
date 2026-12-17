@@ -1,4 +1,5 @@
 import "./globals.css";
+import Heading from "./heading";
 import localFont from "next/font/local";
 import Link from "next/link";
 import Header from "./header";
@@ -45,7 +46,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </main>
         <footer id="contact" className="wrap blockspace">
           <span className="tag">Contact</span>
-          <h2>{contact[0]}</h2>
+          <Heading>{contact[0]}</Heading>
           <div className="flex flex-wrap gap-6">
             <a href={"mailto:" + contact[1]}>{contact[1]} ↗</a>
             <a href={contact[2]} target="_blank" rel="noopener noreferrer">

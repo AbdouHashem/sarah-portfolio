@@ -20,7 +20,13 @@ try {
   assert.equal(await page.locator(".canvas-frame, .hero .visitor, .hero .designer").count(), 0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.waitForFunction(() => getComputedStyle(document.querySelector(".hero h1 em")).animationName === "word-rise");
+  for (const selector of ["#selected h2", ".feature .preview", ".gallery a", ".row", ".split h2", "#contact h2"]) {
+    const target = page.locator(selector).first();
+    await target.evaluate(el => el.scrollIntoView({behavior:"instant",block:"center"}));
+    await page.waitForFunction(s => document.querySelector(s).getAnimations({subtree:true}).length > 0, selector, {timeout:3000});
+  }
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForFunction(() => !document.querySelector("#contact h2").getAnimations({subtree:true}).length);
   assert.equal(await page.locator(".hero h1 em").evaluate(el => getComputedStyle(el).animationName), "none");
   await page.goto(base + "/work");
   const paths = [

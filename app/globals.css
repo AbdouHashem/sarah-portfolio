@@ -1,4 +1,17 @@
 @import "tailwindcss";
+
+body:has(main .hero) [data-word] {
+  display: inline-block;
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main:has(.hero) :is(.row, .gallery a) span {
+    transition: translate 480ms cubic-bezier(.2,.9,.3,1.35);
+  }
+  main:has(.hero) :is(.row, .gallery a):is(:hover, :focus-visible) span {
+    translate: 4px -4px;
+  }
+}
 @theme {
   --color-canvas: #000;
   --color-ink: #fff;
@@ -271,6 +284,20 @@ em {
 }
 .chapter .wrap div {
   grid-column: 2;
+}
+@media (min-width: 768px) {
+  #selected .wrap {
+    grid-template-columns: auto 1fr max-content;
+    align-items: center;
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+  #selected .wrap > div {
+    grid-column: 3;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: clamp(14px, 1.25vw, 18px);
+  }
 }
 .chapter a {
   color: black;
@@ -600,16 +627,11 @@ footer h2 {
       transform: translateY(14px);
     }
   }
-  h1:not(.hero h1),
-  .hero p,
-  .portrait {
+  h1:not(.hero h1) {
     animation: enter 0.45s both;
   }
-  .hero p {
-    animation-delay: 0.08s;
-  }
   .portrait {
-    animation-delay: 0.15s;
+    animation: enter 1.25s cubic-bezier(.25,.55,.25,1) .32s backwards;
   }
   a {
     transition: color 0.2s;
@@ -642,22 +664,28 @@ footer h2 {
   .hero h1 span,
   .hero h1 em {
     display: inline-block;
-    animation: word-rise 0.68s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation: word-rise 1.2s cubic-bezier(.25,.55,.25,1) backwards;
   }
   .hero h1 span + span {
-    animation-delay: 0.09s;
+    animation-delay: 0.17s;
   }
   .hero h1 em {
-    animation-delay: 0.18s;
+    animation-delay: 0.34s;
   }
   .hero p,
   .hero .cta {
-    animation: enter 0.5s 0.36s backwards;
+    animation: enter 1s cubic-bezier(.25,.55,.25,1) .54s backwards;
+  }
+  .hero p + p {
+    animation-delay: .68s;
   }
   .hero .cta {
-    animation-delay: 0.48s;
+    animation-delay: .82s;
+  }
+  .hero .cta:focus-visible {
+    animation: none;
   }
   .portrait::before {
-    animation: circle-pop 0.65s 0.28s backwards;
+    animation: circle-pop 1.35s .45s backwards;
   }
 }

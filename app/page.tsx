@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Heading from "./heading";
+import HomeMotion from "./home-motion";
 import { projects } from "@/data/projects";
 import { about } from "@/data/content";
 import {
@@ -12,6 +14,7 @@ import {
 export default function Home() {
   return (
     <>
+      <HomeMotion />
       <section className="wrap hero gridline">
         <div>
           <h1>
@@ -34,13 +37,13 @@ export default function Home() {
       </div>
       <ChapterDivider work />
       <section className="wrap blockspace" id="cases">
-        <h2>Case studies</h2>
+        <Heading>Case studies</Heading>
         {projects.slice(0, 4).map((p, i) => (
           <ProjectFeature key={p.slug} p={p} index={i} />
         ))}
       </section>
       <section className="wrap blockspace" id="gallery">
-        <h2>Design projects</h2>
+        <Heading>Design projects</Heading>
         <ProjectGallery list={[4, 5, 7, 8].map((i) => projects[i])} />
         <Link className="cta" href="/work#design">
           All nine design projects ↗
@@ -51,7 +54,7 @@ export default function Home() {
         <ExpertiseSection />
       </div>
       <section className="wrap blockspace split">
-        <h2>About Sarah</h2>
+        <Heading>About Sarah</Heading>
         <div>
           <p>{about}</p>
           <Link className="cta" href="/about">

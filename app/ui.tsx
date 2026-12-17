@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Heading from "./heading";
 import Link from "next/link";
 import { media, art } from "@/data/media";
 import { areas } from "@/data/content";
@@ -69,7 +70,7 @@ export function ChapterDivider({ work = false }: { work?: boolean }) {
     <section className="chapter" id={work ? "selected" : "beyond"}>
       <div className="wrap">
         <strong>0{work ? 1 : 2}</strong>
-        <h2>{work ? "Selected work" : "Beyond the UI"}</h2>
+        <Heading>{work ? "Selected work" : "Beyond the UI"}</Heading>
         {work && (
           <div className="flex flex-wrap gap-6">
             <a href="#cases">Case studies ↓</a>
