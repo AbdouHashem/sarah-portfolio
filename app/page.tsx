@@ -18,9 +18,9 @@ export default function Home() {
       <section className="wrap hero gridline">
         <div>
           <h1>
-            <span>Sarah’s</span> <span>Design</span>
+            <span>Hi</span> <span>I’m</span>
             <br />
-            <em>Portfolio</em>
+            <em>Sarah</em>
           </h1>
           <p>Senior UI/UX Designer &amp; Design Systems Expert</p>
           <p>Selected UI/UX work from 55+ projects over 5+ years.</p>
